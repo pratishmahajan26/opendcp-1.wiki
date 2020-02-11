@@ -28,17 +28,19 @@ CREATE TABLE `converter_details` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 CREATE TABLE `user` (
-  `id` int(20) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `email` varchar(100) NOT NULL,
   `password` varchar(100) DEFAULT NULL,
-  `mobile` int(15) DEFAULT NULL,
-  `country_code` int(5) DEFAULT NULL,
+  `mobile` int DEFAULT NULL,
+  `country_code` int DEFAULT NULL,
   `address` varchar(300) DEFAULT NULL,
-  `create_date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `update_date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `created_date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `f_name` varchar(100) NOT NULL,
+  `l_name` varchar(100) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=latin1
 
 CREATE TABLE `ad` (
   `id` int(20) NOT NULL AUTO_INCREMENT,
